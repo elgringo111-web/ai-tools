@@ -6,6 +6,7 @@ on:
     paths:
       - "auditor/**"
       - "ai-comparator/**"
+      - "ai_comparator/**"
       - "tests/test_code_auditor.py"
       - "tests/test_ai_comparator.py"
       - ".github/workflows/auditor-tests.yml"
@@ -13,6 +14,7 @@ on:
     paths:
       - "auditor/**"
       - "ai-comparator/**"
+      - "ai_comparator/**"
       - "tests/test_code_auditor.py"
       - "tests/test_ai_comparator.py"
       - ".github/workflows/auditor-tests.yml"
