@@ -24,7 +24,7 @@ def _clean(value: Any, field: str) -> str:
 
 
 def _topic_key(topic: str) -> str:
-    return re.sub(r"\\s+", " ", topic.casefold()).strip()
+    return re.sub(r"\s+", " ", topic.casefold()).strip()
 
 
 def compare_responses(responses: list[dict[str, Any]]) -> dict[str, Any]:
