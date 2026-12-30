@@ -12,7 +12,7 @@ MAX_FILE_BYTES = 1_000_000
 RULES = [
 ("SEC001","high","Private key material",re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),"A private-key header appears in a tracked text file. Confirm whether sensitive key material is exposed; rotate it if real."),
 ("SEC002","high","Cloud access key pattern",re.compile(r"\bAKIA[0-9A-Z]{16}\b"),"A string matches a common cloud access-key identifier format. Verify without copying the value into reports."),
-("SEC003","medium","Possible hard-coded credential",re.compile(r"(?i)\b(?:api[_-]?key|secret|password|access[_-]?token)\b\s*[:=]\s*['\\"][^'\\"\s]{8,}['\\"]"),"A credential-like assignment may contain a hard-coded value. Review context; examples and test fixtures can be false positives."),
+("SEC003","medium","Possible hard-coded credential",re.compile(r"""(?i)\b(?:api[_-]?key|secret|password|access[_-]?token)\b\s*[:=]\s*[\'"][^\'"\s]{8,}[\'"]"""),"A credential-like assignment may contain a hard-coded value. Review context; examples and test fixtures can be false positives."),
 ("CODE001","high","Dynamic code execution",re.compile(r"\b(?:eval|exec)\s*\("),"Dynamic evaluation can execute untrusted input. Verify data flow and whether the call is necessary."),
 ("CODE002","medium","Shell execution with shell=True",re.compile(r"\bsubprocess\.(?:run|Popen|call|check_output)\s*\([\s\S]{0,500}?\bshell\s*=\s*True",re.MULTILINE),"Shell execution increases injection risk. Prefer argument arrays and shell=False where possible."),
 ("CODE003","high","Direct OS command execution",re.compile(r"\bos\.system\s*\("),"Direct shell command execution can create command-injection risk. Trace whether input is controlled."),
