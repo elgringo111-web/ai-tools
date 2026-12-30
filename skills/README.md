@@ -1,21 +1,32 @@
 # Biblioteca de Skills ECC adaptada
 
-Estado: estructura inicial; no se ha importado ni validado ninguna skill de ECC.
+Estado: inventario inicial completado; adaptación y validación progresivas por lotes.
 
-## Candidatas iniciales
+## Fuente e inventario
 
-- TDD / desarrollo guiado por pruebas.
-- Revisión de seguridad.
-- Revisión de código.
-- Depuración sistemática.
+- Fuente: [Everything Claude Code (ECC)](https://github.com/affaan-m/ecc).
+- Corte inventariado: `b5aa19e15c8f`.
+- Skills canónicas encontradas en `skills/<nombre>/SKILL.md`: **329**.
+- Las copias por host y traducciones no se contarán como skills adicionales.
+- Inventario y clasificación preliminar: [ECC_INVENTORY.md](ECC_INVENTORY.md).
 
-Cada skill seleccionada tendrá:
-- fuente y versión;
-- licencia;
-- propósito y cuándo usarla;
-- instrucciones adaptadas a distintos agentes;
-- dependencias y capacidades requeridas;
-- riesgos de ejecución;
-- pruebas de calidad y ejemplos.
+## Estrategia por lotes
 
-No se copiarán hooks ni comandos ejecutables sin auditoría específica.
+1. Inventariar y clasificar por función y dependencias.
+2. Reutilizar sin cambios las skills portables y seguras cuando proceda.
+3. Adaptar por lotes las que dependan de Claude Code, herramientas concretas, hooks o permisos especiales.
+4. Combinar duplicados y separar variantes específicas de plataforma.
+5. Excluir contenido innecesario, redundante, inseguro o ajeno a los objetivos.
+6. Ejecutar validaciones automáticas y pruebas representativas con agentes antes de declarar compatibilidad.
+
+## Decisiones por skill
+
+Cada elemento se marcará como: `reuse`, `adapt`, `merge` o `exclude`, con fuente, licencia, host, dependencias, riesgos y evidencia de validación.
+
+## Skills ya adaptadas (aún sin pruebas con agentes reales)
+
+- TDD Workflow 0.1.0 — `skills/development/tdd-workflow/SKILL.md`.
+- Security Review 0.1.0 — `skills/security/security-review/SKILL.md`.
+- Code Review 0.1.0 — `skills/development/code-review/SKILL.md`.
+
+No se copiarán hooks, comandos ejecutables ni configuraciones de agentes sin auditoría específica. La adaptación no concede permisos de ejecución.
