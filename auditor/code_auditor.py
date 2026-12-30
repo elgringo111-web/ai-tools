@@ -11,12 +11,12 @@ TEXT_SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".kt", ".kts", ".
 MAX_FILE_BYTES = 1_000_000
 RULES = [
 ("SEC001","high","Private key material",re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),"A private-key header appears in a tracked text file. Confirm whether sensitive key material is exposed; rotate it if real."),
-("SEC002","high","Cloud access key pattern",re.compile(r"\\bAKIA[0-9A-Z]{16}\\b"),"A string matches a common cloud access-key identifier format. Verify without copying the value into reports."),
-("SEC003","medium","Possible hard-coded credential",re.compile(r"(?i)\\b(?:api[_-]?key|secret|password|access[_-]?token)\\b\\s*[:=]\\s*['\\\"][^'\\\"\\s]{8,}['\\\"]"),"A credential-like assignment may contain a hard-coded value. Review context; examples and test fixtures can be false positives."),
-("CODE001","high","Dynamic code execution",re.compile(r"\\b(?:eval|exec)\\s*\\("),"Dynamic evaluation can execute untrusted input. Verify data flow and whether the call is necessary."),
-("CODE002","medium","Shell execution with shell=True",re.compile(r"\\bsubprocess\\.(?:run|Popen|call|check_output)\\s*\\([\\s\\S]{0,500}?\\bshell\\s*=\\s*True",re.MULTILINE),"Shell execution increases injection risk. Prefer argument arrays and shell=False where possible."),
-("CODE003","high","Direct OS command execution",re.compile(r"\\bos\\.system\\s*\\("),"Direct shell command execution can create command-injection risk. Trace whether input is controlled."),
-("SEC004","high","TLS certificate verification disabled",re.compile(r"(?i)\\bverify\\s*=\\s*False\\b"),"TLS certificate verification appears disabled. Confirm whether this is restricted to tests."),]
+("SEC002","high","Cloud access key pattern",re.compile(r"\bAKIA[0-9A-Z]{16}\b"),"A string matches a common cloud access-key identifier format. Verify without copying the value into reports."),
+("SEC003","medium","Possible hard-coded credential",re.compile(r"(?i)\b(?:api[_-]?key|secret|password|access[_-]?token)\b\s*[:=]\s*['\\"][^'\\"\s]{8,}['\\"]"),"A credential-like assignment may contain a hard-coded value. Review context; examples and test fixtures can be false positives."),
+("CODE001","high","Dynamic code execution",re.compile(r"\b(?:eval|exec)\s*\("),"Dynamic evaluation can execute untrusted input. Verify data flow and whether the call is necessary."),
+("CODE002","medium","Shell execution with shell=True",re.compile(r"\bsubprocess\.(?:run|Popen|call|check_output)\s*\([\s\S]{0,500}?\bshell\s*=\s*True",re.MULTILINE),"Shell execution increases injection risk. Prefer argument arrays and shell=False where possible."),
+("CODE003","high","Direct OS command execution",re.compile(r"\bos\.system\s*\("),"Direct shell command execution can create command-injection risk. Trace whether input is controlled."),
+("SEC004","high","TLS certificate verification disabled",re.compile(r"(?i)\bverify\s*=\s*False\b"),"TLS certificate verification appears disabled. Confirm whether this is restricted to tests."),]
 def iter_files(root: Path, max_files: int) -> Iterable[Path]:
  count=0
  for current,dirs,files in os.walk(root,followlinks=False):
@@ -40,7 +40,7 @@ def scan(root: Path,max_files: int=5000)->dict:
   scanned+=1; rel=path.relative_to(root).as_posix()
   for rule_id,severity,title,pattern,recommendation in RULES:
    for match in pattern.finditer(content):
-    line=content.count("\\n",0,match.start())+1
+    line=content.count("\n",0,match.start())+1
     findings.append({"id":rule_id,"severity":severity,"title":title,"file":rel,"line":line,"evidence":"Pattern matched; matched content redacted.","recommendation":recommendation,"confidence":"heuristic"})
  findings.sort(key=lambda x:(x["file"],x["line"],x["id"]))
  counts={s:sum(1 for f in findings if f["severity"]==s) for s in ("critical","high","medium","low")}
@@ -52,7 +52,7 @@ def main(argv:list[str]|None=None)->int:
  if args.max_files<1: parser.error("--max-files must be positive")
  try: report=scan(Path(args.path),args.max_files)
  except (OSError,ValueError) as exc: print(f"audit error: {exc}",file=sys.stderr); return 2
- rendered=json.dumps(report,ensure_ascii=False,indent=2)+"\\n"
+ rendered=json.dumps(report,ensure_ascii=False,indent=2)+"\n"
  if args.output:
   output=Path(args.output).expanduser().resolve()
   if output.exists() and output.is_dir(): print("audit error: output path is a directory",file=sys.stderr); return 2
