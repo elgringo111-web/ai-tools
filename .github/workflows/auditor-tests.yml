@@ -5,12 +5,16 @@ on:
     branches: ["lab/prototypes-0.1"]
     paths:
       - "auditor/**"
+      - "ai-comparator/**"
       - "tests/test_code_auditor.py"
+      - "tests/test_ai_comparator.py"
       - ".github/workflows/auditor-tests.yml"
   pull_request:
     paths:
       - "auditor/**"
+      - "ai-comparator/**"
       - "tests/test_code_auditor.py"
+      - "tests/test_ai_comparator.py"
       - ".github/workflows/auditor-tests.yml"
 
 permissions:
