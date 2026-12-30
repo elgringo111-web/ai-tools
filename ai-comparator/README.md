@@ -1,18 +1,16 @@
-# Comparador de respuestas entre IAs
+# Comparador de respuestas entre IAs — prototipo 0.1.0
 
-Estado: diseño inicial; todavía no hay motor de comparación implementado.
+Motor determinista para comparar afirmaciones que ya fueron estructuradas por una persona o por un proceso externo.
 
-## Primera versión prevista
+## Qué hace
+- Agrupa temas por coincidencia textual normalizada.
+- Compara posturas explícitas: `supports`, `opposes`, `uncertain`, `neutral`.
+- Distingue desacuerdo directo de diferencia de postura.
+- Registra si cada afirmación aporta evidencia.
+- No declara qué IA tiene razón ni valida fuentes.
 
-Entrada: dos o más respuestas y una pregunta o tarea común.
+## Límites
+No contacta modelos, no usa Internet y no interpreta semánticamente respuestas libres. La coincidencia de tema es textual. Una diferencia no demuestra por sí sola una contradicción factual.
 
-Salida:
-- puntos coincidentes;
-- contradicciones;
-- afirmaciones sin respaldo;
-- información omitida;
-- evidencias o referencias aportadas;
-- síntesis neutral;
-- cuestiones que requieren verificación externa.
-
-El número de agentes que coincide no determina la verdad. La calidad de las evidencias y la reproducibilidad tienen prioridad.
+## Pruebas
+Desde la raíz del repositorio: `python -m unittest discover -s tests -v`.
