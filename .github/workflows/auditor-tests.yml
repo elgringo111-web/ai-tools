@@ -1,0 +1,34 @@
+name: AI-TOOLS auditor tests
+
+on:
+  push:
+    branches: ["lab/prototypes-0.1"]
+    paths:
+      - "auditor/**"
+      - "tests/test_code_auditor.py"
+      - ".github/workflows/auditor-tests.yml"
+  pull_request:
+    paths:
+      - "auditor/**"
+      - "tests/test_code_auditor.py"
+      - ".github/workflows/auditor-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run auditor unit tests
+        run: python -m unittest discover -s tests -v
